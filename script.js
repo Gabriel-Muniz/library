@@ -190,7 +190,7 @@ inBookTitle.addEventListener("focusout", () => checkFieldValidity(inBookTitle));
 inBookPages.addEventListener("beforeinput", (e) => {
   const isDigit = new RegExp("[0-9]");
 
-  if (!isDigit.test(e.data)) {
+  if (!isDigit.test(e.data) && !e.inputType.includes("delete")) {
     e.preventDefault();
     return;
   }
