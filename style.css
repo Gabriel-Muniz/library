@@ -194,11 +194,8 @@ h6 {
   --accent-900: #1e151a;
   --accent-950: #0f0a0d;
 
-
-
   --success: #158449;
   --error: #841515;
-
 }
 
 body {
@@ -277,14 +274,12 @@ form {
     }
   }
 
-
   input {
     padding: 0px 2rem;
     height: 100%;
     border: none;
     border-radius: 2rem;
   }
-
 }
 
 form#initial-book-form {
@@ -293,7 +288,6 @@ form#initial-book-form {
   grid-template-columns: min-content 1fr;
   grid-template-rows: repeat(4, 2.2em);
   gap: 0.5em;
-
 
   legend {
     justify-self: center;
@@ -357,7 +351,8 @@ form#initial-book-form {
 
   border-right: 2px inset var(--accent-950);
 
-  box-shadow: 2px 0px var(--accent-100),
+  box-shadow:
+    2px 0px var(--accent-100),
     4px 0px var(--accent-200),
     6px 0px var(--accent-300),
     8px 0px var(--accent-800),
@@ -414,7 +409,7 @@ form#initial-book-form {
     }
   }
 
-  &[data-book-status='true']>.book-status-marker {
+  &[data-book-status="true"] > .book-status-marker {
     background-color: var(--success);
 
     /* &::after {
@@ -422,14 +417,13 @@ form#initial-book-form {
     } */
   }
 
-  &[data-book-status='false']>.book-status-marker {
+  &[data-book-status="false"] > .book-status-marker {
     background-color: var(--error);
 
     /* &::after {
       content: 'not read';
     } */
   }
-
 }
 
 #new-book-dialog {
