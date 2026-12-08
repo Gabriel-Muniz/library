@@ -140,8 +140,8 @@ const formHandler = () => {
     inBookPages.value,
     inBookStatus,
   );
-  initialBookForm.reset()
-  newBookForm.reset()
+  initialBookForm.reset();
+  newBookForm.reset();
   updateBooksContainer();
 };
 
@@ -215,8 +215,6 @@ booksContainer.addEventListener("click", (e) => {
   const targetBookId = targetBook ? targetBook.dataset.bookId : null;
 
   if (e.target.classList.contains("btn-delete-book")) {
-    console.log(targetBookId);
-
     deleteBook(targetBookId);
     return;
   }
