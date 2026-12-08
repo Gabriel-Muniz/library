@@ -88,10 +88,13 @@ function updateBooksContainer(removeBook = false) {
   });
 }
 
+const initialBookForm = document.querySelector("#initial-book-form");
 const newBookForm = document.querySelector("#new-book-form");
+const inBookTitle = newBookForm.querySelector("#book_title");
+const inBookAuthor = newBookForm.querySelector("#book_author");
+const inBookPages = newBookForm.querySelector("#book_pages");
 
 const modalHandler = () => {
-  const initialBookForm = document.querySelector("#initial-book-form");
   const inInitialBookTitle = initialBookForm.querySelector(
     "#initial_book_title",
   );
@@ -127,19 +130,73 @@ const deleteBook = (bookToDeleteId) => {
 };
 
 const formHandler = () => {
-  const inBookTitle = newBookForm.querySelector("#book_title").value;
-  const inBookAuthor = newBookForm.querySelector("#book_author").value;
-  const inBookPages = newBookForm.querySelector("#book_pages").value;
   const inBookStatus = newBookForm.querySelector(
     "input[type=radio]:checked",
   ).value;
 
-  addBookToLibrary(inBookTitle, inBookAuthor, inBookPages, inBookStatus);
+  addBookToLibrary(
+    inBookTitle.value,
+    inBookAuthor.value,
+    inBookPages.value,
+    inBookStatus,
+  );
+  initialBookForm.reset()
+  newBookForm.reset()
   updateBooksContainer();
+};
+
+const checkFieldValidity = (field) => {
+  const auxField = field.id.split("_")[1];
+
+  const fieldCustomValidity = {
+    title: {
+      missing: "Every book needs a name",
+    },
+    author: {
+      missing: "Every author needs some credit",
+    },
+    pages: {
+      missing: "Every book need some pages",
+      patternMismatch: "Please use only numbers",
+    },
+  };
+
+  if (field.validity.valueMissing) {
+    field.setCustomValidity(fieldCustomValidity[auxField]["missing"]);
+  } else if (field.validity.patternMismatch) {
+    field.setCustomValidity(fieldCustomValidity[auxField]["patternMismatch"]);
+  } else {
+    field.setCustomValidity("");
+  }
 };
 
 const btnModal = document.querySelector(".btn-add-book-form");
 const btnSubmitNewBook = document.querySelector(".btn-save-book-form");
+
+btnSubmitNewBook.addEventListener("click", (e) => {
+  checkFieldValidity(inBookTitle);
+  checkFieldValidity(inBookAuthor);
+  checkFieldValidity(inBookPages);
+});
+
+inBookAuthor.addEventListener("input", () => checkFieldValidity(inBookAuthor));
+inBookTitle.addEventListener("input", () => checkFieldValidity(inBookTitle));
+
+inBookAuthor.addEventListener("focusout", () =>
+  checkFieldValidity(inBookAuthor),
+);
+inBookTitle.addEventListener("focusout", () => checkFieldValidity(inBookTitle));
+
+inBookPages.addEventListener("beforeinput", (e) => {
+  const isDigit = new RegExp("[0-9]");
+
+  if (!isDigit.test(e.data)) {
+    e.preventDefault();
+    return;
+  }
+
+  checkFieldValidity(inBookPages);
+});
 
 newBookForm.addEventListener("submit", (e) => {
   formHandler();
